@@ -16,7 +16,7 @@ const DEFAULT_TOKEN_URL = 'https://api2.arduino.cc/iot/v1/clients/token';
 
 const NOOP = (): void => undefined;
 const DEFAULTS: CloudOptions = {
-  host: 'iot.arduino.cc',
+  domain: 'iot.arduino.cc',
   useCloudProtocolV2: true,
   onOffline: NOOP,
   onConnected: NOOP,
@@ -62,7 +62,7 @@ export function createArduinoCloud(deps: ArduinoCloudDeps) {
   }
 
   async function connectDevice(opts: CredentialsOptions & CloudOptions): Promise<DeviceConnection> {
-    const url = `mqtts://mqtts-up.${opts.host}:${opts.port || 8884}`;
+    const url = `mqtts://mqtts-up.${opts.domain}:${opts.port || 8884}`;
     // Device credentials are static — the provider just hands them back.
     const credentials: CredentialsProvider = () =>
       Promise.resolve({ username: opts.deviceId, password: opts.secretKey, clientId: opts.deviceId });
@@ -72,7 +72,7 @@ export function createArduinoCloud(deps: ArduinoCloudDeps) {
   }
 
   async function connectUser(credentials: CredentialsProvider, opts: CloudOptions): Promise<UserConnection> {
-    const url = `wss://wss.${opts.host}:${opts.port || 8443}/mqtt`;
+    const url = `wss://wss.${opts.domain}:${opts.port || 8443}/mqtt`;
     const transport = new MqttTransport(url, credentials, mqttConnect, opts.onError);
     await transport.connect();
     return new UserConnection(transport, opts);
