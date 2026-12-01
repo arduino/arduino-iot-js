@@ -65,6 +65,16 @@ JWT no longer kills the session.
 > `client.onPropertyValue()` / `client.disconnect()` API has been replaced by
 > the connection-first API shown below.
 
+### Choosing the broker
+
+By default the client connects to Arduino Cloud production. Pass `domain` to target another
+Arduino Cloud environment: the client derives each broker host from it, `wss.<domain>` for a
+user and `mqtts-up.<domain>` for a device.
+
+```typescript
+await ArduinoIoTCloud.connect({ token, domain: 'iot.oniudra.cc' });
+```
+
 ### Events and subscriptions
 
 `property.subscribe(listener)` calls `listener` with the property's value every

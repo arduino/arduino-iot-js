@@ -4,10 +4,12 @@
  * live alongside `connect()` (added in a later step).
  */
 export type CloudOptions = {
-  host?: string;
+  /** The Arduino Cloud domain (default `iot.arduino.cc`). Each connection derives its broker host from it:
+   * `wss.<domain>` for a user, `mqtts-up.<domain>` for a device. */
+  domain?: string;
+  /** The broker port (default 8443 for a user, 8884 for a device). */
   port?: string | number;
   useCloudProtocolV2?: boolean;
-  ssl?: boolean;
   onOffline?: () => void;
   onConnected?: () => void;
   onDisconnect?: (message?: unknown) => void;
